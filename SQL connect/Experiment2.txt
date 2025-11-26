@@ -1,0 +1,14 @@
+there are basci docker commands i should know
+ first how to run simple hello world container 
+ docker run hello-world
+
+ then list out all images and container 
+ docker images
+ docker ps
+ docker ps -a (for all running and previously stopped containers)
+
+ then how to remove the container or images
+ docker rm container_id
+ docker rmi image_id
+
+ thats the second experminet and its done !

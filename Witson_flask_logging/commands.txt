@@ -1,0 +1,50 @@
+1
+npm init -y
+npm install express winston
+2
+node node_app.js
+
+(after creating these 2 js files and install node js)
+Then open browser:
+
+http://localhost:3000/
+
+
+Refresh once or twice.
+
+You should see:
+
+In CMD:
+
+info: Server running on port 3000
+info: GET request received at /
+
+
+In app.log file (same folder):
+
+{"level":"info","message":"Server running on port 3000"}
+{"level":"info","message":"GET request received at /"}
+now using flask and python
+
+first create flask_logging_app.py 
+then 
+From CMD in that folder:
+
+cd D:\Internship_task\WT_experiments
+pip install flask
+Step B3: Run the Flask logging app
+python flask_logging_app.py
+
+
+Then open:
+
+http://127.0.0.1:5000/
+
+http://127.0.0.1:5000/error
+
+Open flask_app.log in the same folder.
+
+You should see lines like:
+
+2025-08-01 10:00:00,001:INFO:Home route accessed
+2025-08-01 10:00:05,123:ERROR:Error occurred: division by zero

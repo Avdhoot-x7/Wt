@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building the app...'
+                // sh 'npm install'   // uncomment if Node app
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                // sh 'npm test'      // if you have tests
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to server...'
+                // e.g. docker build / docker push / scp
+            }
+        }
+    }
+}

@@ -1,0 +1,87 @@
+Make sure:
+
+Docker Desktop is running
+
+Python + pip are installed
+
+Create metrics_app.py which Starts a metrics endpoint at http://localhost:8000/metrics
+now in cmd
+pip install prometheus_client
+python metrics_app.py
+now with using docker 
+create prometheus.yml
+then run 
+docker run -d --name prometheus -p 9090:9090 -v "%cd%/prometheus.yml":/etc/prometheus/prometheus.yml prom/prometheus
+Step 6: Check Prometheus
+
+Open browser:
+
+Go to: http://localhost:9090
+
+Top menu → Status → Targets
+
+You should see:
+
+prometheus → UP
+
+python-app → UP
+
+If python-app is DOWN, your metrics_app.py is not running or port is wrong.
+
+You can also try a query:
+
+Go to Graph tab
+
+In query box type:
+http_requests_total
+
+Click Execute
+
+Then Graph
+
+You’ll see your metric increasing over time.
+
+now for grafana 
+run 
+docker run -d --name grafana -p 3000:3000 grafana/grafana
+use id pass admin admin to login
+In Grafana UI:
+
+Left side menu → Gear icon (Configuration) → Data sources
+
+Click Add data source
+
+Select Prometheus
+
+Set:
+
+URL:
+
+http://host.docker.internal:9090
+
+
+Click Save & Test
+
+You should get “Data source is working”.
+
+✅ Step 10: Create Dashboard & Panel
+
+Left side → “+” icon → Dashboard
+
+Click Add new panel
+
+In Query box, type:
+
+rate(http_requests_total[1m])
+
+
+or simply:
+
+http_requests_total
+
+
+You’ll see a graph of your metric
+
+Click Apply
+
+Save the dashboard with a name like: Prometheus_Metrics_Dashboard

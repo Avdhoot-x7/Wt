@@ -1,0 +1,25 @@
+docker run -d -p 8080:8080 -p 50000:50000 --name jenkins jenkins/jenkins:lts
+docker exec -it jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+
+
+
+1. Start Docker Desktop
+
+(Required to run containers)
+
+2. Run Jenkins container
+docker run -d -p 8080:8080 -p 50000:50000 --name jenkins jenkins/jenkins:lts
+
+3. Open Jenkins UI
+http://localhost:8080
+
+4. Retrieve initial admin password
+docker exec -it jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+
+5. Paste password → continue
+
+Unlock Jenkins.
+
+6. Install suggested plugins
+
+Continue setup until you see the Jenkins dashboard.

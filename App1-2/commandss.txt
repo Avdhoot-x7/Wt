@@ -1,0 +1,23 @@
+docker run -d -p 80:80 --name nginx-lb -v "%cd%/nginx.conf":/etc/nginx/conf.d/default.conf nginx
+pip install flask
+replace 80 with 8080 in first, if 80 is busy
+
+
+🟣 SUPER SHORT VERSION FOR JOURNAL
+
+Install Flask
+
+Run App1
+
+Run App2
+
+Create nginx.conf
+
+Start Docker Desktop
+
+Run NGINX container:
+
+docker run -d -p 80:80 --name nginx-lb -v "%cd%/nginx.conf":/etc/nginx/conf.d/default.conf nginx
+
+
+Test using browser at http://localhost
