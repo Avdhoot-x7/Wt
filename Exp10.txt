@@ -1,0 +1,250 @@
+⭐ STEPWISE PROCEDURE (FINAL, CLEAN VERSION)
+You don’t need Docker for this one.
+You just need OWASP ZAP + a browser.
+
+🟢 STEP 1 — Install & Launch OWASP ZAP
+
+
+Download ZAP:
+https://www.zaproxy.org/download/
+
+
+Install it normally.
+
+
+Launch OWASP ZAP.
+
+
+Output:
+ZAP dashboard opens with panels like:
+
+
+Sites
+
+
+History
+
+
+Alerts
+
+
+Request/Response
+
+
+
+🟢 STEP 2 — Configure Browser Proxy
+ZAP works by sitting between your browser and the website.
+
+
+In ZAP, go to
+Tools → Options → Local Proxies
+
+
+Note the proxy:
+Address: localhost
+Port: 8080
+
+
+
+Now configure your browser:
+For Chrome / Edge:
+
+
+Go to Settings
+
+
+Search: Proxy
+
+
+Open System Proxy Settings
+
+
+Set:
+HTTP Proxy:  localhost
+Port:        8080
+HTTPS Proxy: localhost
+Port:        8080
+
+
+
+
+
+In ZAP:
+
+
+Go to Tools → Options → Dynamic SSL Certificates
+
+
+Click Generate / Save certificate
+
+
+Install certificate in browser (necessary for HTTPS).
+
+
+
+
+Output:
+When you browse any site, requests appear in ZAP “History” panel.
+
+🟢 STEP 3 — Open Target Application (Demo Vulnerable Website)
+Use this safe training site:
+http://testphp.vulnweb.com/
+
+or
+https://juice-shop.herokuapp.com/
+
+ZAP will now capture every request.
+Output:
+Under Sites panel you’ll see:
+http://testphp.vulnweb.com/
+    /index.php
+    /search.php
+    /userinfo.php
+    /login.php
+    ...
+
+
+🟢 STEP 4 — Run Spider Scan (Discovery)
+
+
+In the Sites tree:
+
+
+Right-click the site name
+
+
+Select Attack → Spider
+
+
+
+
+Spider scan automatically crawls:
+
+
+All pages
+
+
+Links
+
+
+Forms
+
+
+URLs
+
+
+
+
+Output:
+New pages appear under Sites, like:
+/guestbook.php
+/products.php
+/admin/
+
+Spider output log shows URLs being crawled.
+
+🟢 STEP 5 — Run Active Scan (Vulnerability Testing)
+
+
+Again right-click the website in Sites
+
+
+Select Attack → Active Scan
+
+
+Active Scan performs:
+
+
+SQL Injection tests
+
+
+XSS payloads
+
+
+Broken Authentication checks
+
+
+Security misconfigurations
+
+
+Input validation tests
+
+
+Output:
+A progress bar appears showing ongoing tests.
+
+🟢 STEP 6 — View Vulnerabilities in ALERTS tab
+Go to Alerts tab in ZAP.
+You’ll see entries like:
+VulnerabilitySeverityExampleSQL InjectionHighURL parameter vulnerableXSSHigh<script>alert('x')</script> availableInfo DisclosureMediumServer version exposedCookie issuesLowNo HttpOnly flag
+Clicking each alert shows:
+
+
+Description
+
+
+Evidence
+
+
+How to fix it
+
+
+Output:
+A list of found vulnerabilities with High / Medium / Low severity.
+
+🔥 COMPLETE SHORT VERSION (For Journal)
+
+
+Install and launch OWASP ZAP.
+
+
+Set browser proxy to:
+Host: localhost  
+Port: 8080
+
+
+
+Install ZAP root certificate for HTTPS support.
+
+
+Open vulnerable site:
+http://testphp.vulnweb.com/
+
+
+ZAP captures all traffic.
+
+
+Right-click site → Attack → Spider
+→ ZAP discovers all pages.
+
+
+Right-click site → Attack → Active Scan
+→ ZAP simulates attacks.
+
+
+Go to Alerts tab →
+See SQL Injection, XSS, Cookie issues, etc.
+
+
+
+🏁 Conclusion (Journal-ready)
+
+Using OWASP ZAP, we successfully performed basic application security testing.
+We configured a browser proxy, captured requests, discovered pages using Spider, and ran an Active Scan to detect vulnerabilities.
+ZAP identified issues like SQL Injection, XSS, and information disclosure, helping us understand common security risks in web applications.
+
+
+If you want, I can also give:
+
+
+Viva questions
+
+
+A neatly formatted PDF-style writeup
+
+
+A diagram showing ZAP request flow
+
+
+Additional test cases and screenshots list
+
